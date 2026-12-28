@@ -84,7 +84,7 @@ function encuadrar(){
   if (lateral){ const P = r.width*0.92; camera.fov = 34; camera.aspect = (w + P)/h; camera.setViewOffset(w + P, h, P, 0, w, h); vista.ancho = (w - P)/h; vista.alto = 1; }
   else { const P = r.height*0.98; camera.fov = 44; camera.aspect = w/(h + P); camera.setViewOffset(w, h + P, 0, P, w, h); vista.ancho = w/(h + P); vista.alto = (h - P)/(h + P); }
   camera.updateProjectionMatrix();
-  vista.inicial.copy(MIRA).add(new THREE.Vector3(0.05, 0.1, 1).normalize().multiplyScalar(Math.min(distancia(1.3, 2.16), 5.1)));
+  vista.inicial.copy(MIRA).add(new THREE.Vector3(0.05, 0.1, 1).normalize().multiplyScalar(Math.min(distancia(1.3, 2.2), 5.1)));
   if (vista.enCasa && !vista.viaje){ camera.position.copy(vista.inicial); controles.target.copy(MIRA); }
   controles.update();
 }
@@ -94,7 +94,7 @@ function mirarRincon(x, y, z, ancho, alto, dir){ const m = new THREE.Vector3(x, 
 const ayuda = $('ayuda'), btnFrente = $('btnFrente');
 controles.addEventListener('start', () => { vista.viaje = null; vista.enCasa = false; vista.ultimaInteraccion = performance.now(); ayuda.classList.add('visto'); });
 controles.addEventListener('change', () => { if (!vista.viaje && !vista.enCasa) vista.ultimaInteraccion = performance.now(); });
-btnFrente.addEventListener('click', () => viajar(vista.inicial, MIRA, true));
+btnFrente.addEventListener('click', () => { ui.preguntar.hidden = true; viajar(vista.inicial, MIRA, true); });
 // Con el teclado: flechas para girar, + y − para acercarse
 addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, textarea')) return;
@@ -140,7 +140,7 @@ let nivelFijo = null; try { nivelFijo = JSON.parse(localStorage.getItem('estudio
 const NOMBRE_NIVEL = ['Liviana', 'Media', 'Cine', 'Cine alta'];
 function alCambiarNivel(n){ renderer.setPixelRatio(Math.min(devicePixelRatio, [1, 1.25, CELULAR ? 1 : 1.25, CELULAR ? 1.25 : 1.5][n])); encuadrar(); }
 let calidad;
-function usarCalidad(){ calidad = C.auto(nivelFijo ?? 3, nivelFijo ?? (CELULAR ? 2 : 3), alCambiarNivel); if (nivelFijo !== null) calidad = { get nivel(){ return nivelFijo; }, medir(){} }; alCambiarNivel(calidad.nivel); $('btnCalidad').textContent = 'Imagen: ' + (nivelFijo === null ? 'automática' : NOMBRE_NIVEL[nivelFijo].toLowerCase()); }
+function usarCalidad(){ calidad = C.auto(nivelFijo ?? 3, nivelFijo ?? (CELULAR ? 2 : 3), alCambiarNivel); if (nivelFijo !== null) calidad = { get nivel(){ return nivelFijo; }, medir(){} }; alCambiarNivel(calidad.nivel); $('txtCalidad').textContent = 'Imagen: ' + (nivelFijo === null ? 'automática' : NOMBRE_NIVEL[nivelFijo].toLowerCase()); }
 
 /* ---------------- Conexión con ElevenLabs ---------------- */
 async function cargarSDK(){
@@ -448,10 +448,10 @@ C.ricoTodo(figura.raiz, { sss:0.1, borde:0.28, relieve:0, escala:2, humedo:0, ma
 let pregunta = '', ladoLibros = 0;
 function presentar(titulo, pie, preg){ subtitular(titulo, pie); pregunta = preg; ui.preguntar.hidden = false; if (estado.conv?.sendUserMessage){ estado.conv.sendUserMessage(preg); ui.preguntar.hidden = true; } }
 const RINCONES = {
-  libros(){ const s = ladoLibros++ % 2 ? 1 : -1; mirarRincon(s*0.88, 1.74, -1.05, 1.0, 1.15, [s*0.02, 0.03, 1]); presentar('Mis libros', 'Más de veinte, casi todos por Adustiones Libertarias. Tocá una tapa.', '¿De qué se tratan tus libros?'); },
-  guitarras(){ mirarRincon(0, 0.78, -0.35, 1.75, 1.5, [0.03, 0.12, 1]); presentar('Mis dos guitarras', 'La acústica para las canciones y la eléctrica para el ruido.', 'Contame de tus guitarras y de tus bandas.'); },
-  vinilos(){ mirarRincon(-1.1, 0.55, -1.05, 1.15, 1.0, [0.12, 0.25, 1]); presentar('Mis vinilos', 'Dos filas completas, y el tocadiscos siempre girando.', '¿Qué música escuchás en vinilo?'); },
-  casetes(){ mirarRincon(1.1, 1.14, -1.05, 1.36, 0.6, [0.1, 0.12, 1]); presentar('Mis casetes y mis CD', 'Grabados de la radio, demos de las bandas y mucho lado B.', 'Contame de tu disco y de tu época de casetes.'); },
+  libros(){ const s = ladoLibros++ % 2 ? 1 : -1; mirarRincon(s*0.88, 1.74, -1.05, 1.0, 1.15, [s*0.02, 0.03, 1]); presentar('Mis libros', 'Más de veinte publicados. Tocá una tapa.', '¿De qué se tratan tus libros?'); },
+  guitarras(){ mirarRincon(0, 0.95, -0.35, 1.72, 2.05, [0.03, 0.06, 1]); presentar('Mis dos guitarras', 'Acústica para cantar, eléctrica para el ruido.', 'Contame de tus guitarras y de tus bandas.'); },
+  vinilos(){ mirarRincon(-1.1, 0.55, -1.05, 1.15, 1.0, [0.12, 0.25, 1]); presentar('Mis vinilos', 'Dos filas completas y el tocadiscos girando.', '¿Qué música escuchás en vinilo?'); },
+  casetes(){ mirarRincon(1.1, 1.14, -1.05, 1.36, 0.6, [0.1, 0.12, 1]); presentar('Mis casetes y mis CD', 'Radio, demos de las bandas y mucho lado B.', 'Contame de tu disco y de tu época de casetes.'); },
   radio(){ mirarRincon(-2.05, 0.92, 0.3, 1.3, 0.95, [1, 0.16, 0.1]); presentar('La radio', 'Hago radio desde los 14 años.', 'Contame de tu vida en la radio.'); },
   familia(){ viajar(vista.inicial, MIRA, true); presentar('Mi familia', 'Eso te lo cuento charlando.', 'Contame de tu familia.'); }
 };
@@ -463,7 +463,8 @@ function libro(i){ const [ti, an, de] = LIBROS[i], p = estudio.tapasPos[i]; if (
   cv.addEventListener('pointerup', e => { if (!ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 8 || performance.now() - ini[2] > 500) return; ini = null; tocar(e.clientX, e.clientY); });
   function tocar(x, y){ n.set(x/innerWidth*2 - 1, 1 - y/innerHeight*2); rayo.setFromCamera(n, camera); if (rayo.intersectObject(figura.raiz, true).length) return; const h = rayo.intersectObjects(estudio.tocables, false); const tapa = h.find(q => q.object.userData.tipo === 'libros'); if (tapa && tapa.distance < h[0].distance + 0.4) return libro(estudio.libroEn(tapa.uv)); if (h.length) RINCONES[h[0].object.userData.tipo](); }
   window.TOCAR = tocar; }
-$('btnCalidad').addEventListener('click', () => { nivelFijo = nivelFijo === null ? 0 : nivelFijo === 3 ? null : nivelFijo + 1; try { localStorage.setItem('estudio-nivel', JSON.stringify(nivelFijo)); } catch {} C.nivel(nivelFijo ?? (CELULAR ? 2 : 3)); usarCalidad(); });
+$('btnCalidad').addEventListener('click', () => { nivelFijo = nivelFijo === null ? 0 : nivelFijo === 3 ? null : nivelFijo + 1; try { localStorage.setItem('estudio-nivel', JSON.stringify(nivelFijo)); } catch {} C.nivel(nivelFijo ?? (CELULAR ? 2 : 3)); usarCalidad(); avisar($('txtCalidad').textContent); });
+let avisoT = 0; function avisar(x){ ayuda.textContent = x; ayuda.classList.remove('visto'); clearTimeout(avisoT); avisoT = setTimeout(() => ayuda.classList.add('visto'), 1800); }
 encuadrar(); usarCalidad(); setTimeout(() => ayuda.classList.add('visto'), 9000);
 document.fonts?.ready.then(encuadrar);
 requestAnimationFrame(animar);
