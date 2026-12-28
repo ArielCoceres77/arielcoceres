@@ -84,6 +84,7 @@ function encuadrar(){
   if (lateral){ const P = r.width*0.92; camera.fov = 34; camera.aspect = (w + P)/h; camera.setViewOffset(w + P, h, P, 0, w, h); vista.ancho = (w - P)/h; vista.alto = 1; }
   else { const P = r.height*0.98; camera.fov = 44; camera.aspect = w/(h + P); camera.setViewOffset(w, h + P, 0, P, w, h); vista.ancho = w/(h + P); vista.alto = (h - P)/(h + P); }
   camera.updateProjectionMatrix();
+  { const k = Math.tan(THREE.MathUtils.degToRad(camera.fov/2)), d = Math.min(distancia(1.3, 2.2), 5.1); MIRA.y = Math.max(0.92, 1.93 - d*k*vista.alto); } // la cabeza siempre entra, con aire arriba
   vista.inicial.copy(MIRA).add(new THREE.Vector3(0.05, 0.1, 1).normalize().multiplyScalar(Math.min(distancia(1.3, 2.2), 5.1)));
   if (vista.enCasa && !vista.viaje){ camera.position.copy(vista.inicial); controles.target.copy(MIRA); }
   controles.update();
