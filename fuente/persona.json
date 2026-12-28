@@ -1,0 +1,59 @@
+{
+ "version": 2,
+ "nombre": "Ariel Cóceres",
+ "corto": "Ariel Cóceres",
+ "subtitulo": "Profe de Lengua y de IA, escritor, músico y locutor",
+ "descripcion": "Humano digital de Ariel Cóceres: conversá con él en su estudio de El Colorado, Formosa, entre sus libros, sus guitarras, sus vinilos, sus casetes y sus CD.",
+ "especie": "humano",
+ "agente": "agent_0201m4pmv1f4e6trp19hp83ssehh",
+ "modelo": "",
+ "vista": false,
+ "fraseDemo": "¡Buenas! Soy el humano digital de Ariel Cóceres. Bienvenidos a mi estudio: acá están mis libros, mis guitarras y mi música. Tocá Hablar y charlamos.",
+ "apariencia": {
+  "piel": "#d4a382",
+  "ojos": "#3a2618",
+  "pelo": {
+   "color": "#1b1410",
+   "canas": 0,
+   "volumen": 1.3,
+   "entradas": 0.05,
+   "largo": 0,
+   "rodete": false,
+   "patillas": true,
+   "bigote": false,
+   "barba": 0
+  },
+  "rostro": {
+   "ancho": 1.12,
+   "mandibula": 1.4,
+   "nariz": 1.2,
+   "mejillas": 1.5,
+   "menton": 1.2,
+   "edad": 0.5,
+   "sombraBarba": 1
+  },
+  "ropa": {
+   "tipo": "remera",
+   "color": "#141416",
+   "bordado": false,
+   "colorBordado": "#b8b8b8",
+   "colorDetalle": "#7b4fa0",
+   "charreteras": false,
+   "panza": 0.85,
+   "colorBermuda": "#2b2f3a"
+  },
+  "extras": {
+   "anteojos": true,
+   "anteojosForma": "rectangular"
+  },
+  "objeto": {
+   "tipo": "ninguno",
+   "franjas": [],
+   "sol": false
+  },
+  "fondo": {
+   "color": "#241510"
+  },
+  "foto": null
+ }
+}
