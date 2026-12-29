@@ -104,7 +104,7 @@ export function cine(r,sc,cam,o={}){
   vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);const u=pC.uniforms;let mv=e.mov??.5;if(e.previa){u.ppv.value.multiplyMatrices(e.previa.projectionMatrix,e.previa.matrixWorldInverse);mv=1}else{if(primero||pp.distanceTo(cam.position)>1.5)mv=0;u.ppv.value.copy(pvp)}pvp.copy(vp);pp.copy(cam.position);
   u.mov.value=mv;u.ex.value=1.67*E.exposicion;u.gr.value=E.gris;u.fr.value=fr%64;u.fa.value=e.fundido??1;u.fla.value=(e.destello||0)*.04;u.neu.value=ne;u.hud.value=e.hud?1:0;if(e.hud)u.hu.value=e.hud;run(pC,null);primero=false}
  // baja o sube solo de nivel según los cuadros por segundo reales
- function auto(max,ini,avisa){let n=0,s=0,l=0,w=0,bien=0,tope=max,act=ini;nivel(act);const pone=x=>{act=x;nivel(x);avisa&&avisa(x);bien=n=s=w=0};
+ function auto(max,ini,avisa){let n=0,s=0,l=0,w=0,bien=0,lerdo=0,tope=max,act=ini;nivel(act);const pone=x=>{act=x;nivel(x);avisa&&avisa(x);bien=n=s=w=0};
   // descarta 1,5 s después de cada cambio y mide hasta juntar 45 cuadros o 2,5 s, así también reacciona en equipos muy lentos
-  return{get nivel(){return act},medir(){const a=performance.now(),d=a-l;l=a;if(d>3000||document.hidden){n=s=w=0;return}if(w<1500){w+=d;return}n++;s+=d;if(n<45&&s<2500)return;const m=s/n;n=s=0;if(m>42&&act>0){tope=act-1;pone(tope)}else if(m<19&&act<tope){if(++bien>=6)pone(act+1)}else bien=0}}}
+  return{get nivel(){return act},medir(){const a=performance.now(),d=a-l;l=a;if(d>3000||document.hidden){n=s=w=0;if(!document.hidden&&d<30000&&++lerdo>2&&act>0){lerdo=0;tope=act-1;pone(tope)}return}lerdo=0;if(w<1500){w+=d;return}n++;s+=d;if(n<45&&s<2500)return;const m=s/n;n=s=0;if(m>42&&act>0){tope=act-1;pone(tope)}else if(m<19&&act<tope){if(++bien>=6)pone(act+1)}else bien=0}}}
  return{U,E,rico,ricoTodo,atmosfera,cielo,agua,aguaU:wU,dibujar,nivel,auto,horizonte:hz,get q(){return Q}}}

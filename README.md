@@ -23,7 +23,10 @@ Un solo `index.html` con todo adentro. El código está en `fuente/`:
 | `estudio.js` | La habitación, la biblioteca con las tapas, las guitarras y los objetos retro |
 | `figura.js`, `figura.bin`, `piel.webp` | La figura, su esqueleto, la boca y los ojos |
 | `cine3d.js` | Los efectos de cine: luz, sombras, resplandor, oclusión, tonos ACES |
-| `app.js` | Cámara, conversación con ElevenLabs, sincronía de labios y recorrido |
+| `app.js` | Arranque: muestra el retrato, abre el 3D y, si falla, deja la charla andando |
+| `base.js` | Botones, conversación con ElevenLabs y sincronía de labios (no depende del 3D) |
+| `escena.js` | Cámara, luces, animación y control de fallas del estudio 3D |
+| `retrato.jpg` | La imagen que se ve al abrir y cuando el equipo no puede con el 3D |
 | `armar.py` | Junta todo: `npm install && python3 armar.py` |
 
 Copyleft · Adustiones Libertarias · DIA, Didáctica con IA
